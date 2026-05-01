@@ -1,0 +1,68 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title> Приветствие </title>
+    </head>
+<body>
+    <form action="{{ url_for('index') }}" method="get">
+        <p>Имя: <input type=text name=username value="{{name}}"></p>
+
+        <p>Пол:<br>
+            <input type=radio name=gender value=w {% if gender == "w" %} checked {% endif %}> Ж <br>
+            <input type=radio name=gender value=m {% if gender == "m" %} checked {% endif %}> M
+        </p>
+
+        <p>
+            Образовательная программа:
+            <select name=program>
+                {% for i in range(len(program_list)) %}
+                    <option value={{i}} {% if program_id == i|string %} selected {% endif %}>{{program_list[i]}}</option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            Выберите дисциплины, которые Вы изучаете:<br>
+            {% for i in range(len(subject_list)) %}
+                <input type=checkbox name=subject[] value={{i}} {% if i|string in subject_id %} checked {% endif %}>
+                {{subject_list[i]}}<br>
+            {% endfor %}
+        </p>
+
+        <p>
+            <input type=submit name=action value=Отправить>
+            <input type=submit name=action value=Очистить>
+        </p>
+    </form>
+
+    {% if show_hello %}
+        {% if name == "" %}
+            <p>Введите имя, пожалуйста!</p>
+        {% else %}
+            <p>
+                Привет,
+                {% if gender == "m" %}
+                    студент
+                {% elif gender == "w" %}
+                    студентка
+                {% endif %}
+                {{name}}!
+            </p>
+            <p>
+                Ваша образовательная программа: {{program}}.
+            </p>
+            <p>
+                Вы изучаете дисциплины:
+                {% if len(subjects_select) == 0 %}
+                    Вы не изучаете никаких дисциплин
+                {% else %}
+                    {% for sub in subjects_select %}
+                        <a href={{ url_for('subject', sub=sub) }}>{{sub}}</a>{% if not loop.last %}, {% else %}.{% endif %}
+                    {% endfor %}
+                {% endif %}
+            </p>
+        {% endif %}
+    {% endif %}
+</body>
+</html>
+
